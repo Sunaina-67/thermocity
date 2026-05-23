@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "adept-now-426813-d5",
+  "private_key_id": "29cba550eb1b26fb928286cd277274e0fe8b9e47",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDulsA7nUwIwOls\n/Sag2dF6jdZvB9G0/QagIttRKl9s5x4pkTBCD4W4HwUQ/gNYLpanZ8vNzemA5W5I\nykVw4p2uXzzQva7HMG0v4pH7RWc6manKElymbucbq+S5WG+p6rb9zlZjlDqj80AS\nXefmWx00DDQw57I815jNgLWvwuZFK04/tQ85x7ZBc0EsJ547TXjxTTbSxdsVYy9Z\nDB7gxP58wvbJ5KilYfFFmPmr1RpjrsCKJicfNh2XtpeP/EWFHnYqLKUGlb/Cw37e\nya0HILwLMudSFHX7Nuz3QJWJxSB8ChHQ+bL9ooOSXKX+5NoFCGZPOPsGOrup32VZ\nMf/Q3rUBAgMBAAECggEALutGcnLEeRQ201AVQJyVLVynRr5q5wS7QNKZ/qQuj+QD\ncnky3ErhKQwwmt7ZGYZP6ivnUFmmCcsUnQvqDAEEsT3ZX9Ntg45qanhL7PYBDu0Z\nDrv9rF0y5aYwHKLfkrKtucvSAVMtFQDJINOGvy471/huaw+lZYGgcwlUsXPKhN9W\nFyjzujPgaIAT4W5tf5Uwv0xTtzL9eOSGjTW6z4TSjhcsSeUzfCv617O5ZnqDRO/L\n2yBkf9z36mDMdTefcg8zSJ6PkH1n0Di0D2Mf/hnVfSTX2+DFcCQGIssc6zebIaKL\nVioq41uROPGph8rmDrW0cEYuBavI6CaArp7YmMkAgQKBgQD5J6/H8f2AmenxuYwD\n2nNCApt3ic99ApM+WVtkcpn74RzyTfhlC0euAigCUZS8sPwIsi/abfCJo5HD5DGy\noyuOTRFpcLuDG0ISh8Dnzlmj8nkNMu8EaRm5xgDfuKEXt6XE5fbGSUivyaowjkOn\nW2mabKdOjw9PH0Yl4aSJ6rqD7QKBgQD1JMCSsubC1hYsnfGX4BV7A7ptYKpRH/Y/\nyE40hqWlRXx+0lbIvTtVyFEBAIzEC6AcNxA1fKTtRc7hiRGDRrkdvKcRVbbLZoCL\nKo5shuyGZhFPijzG4s9emP2cRBmUQ2eymtANpcMXjEFEd7FKTs8zX7x0IsD79Oti\n9eS3YE865QKBgBYYgupEd6rT+39IaTZeRSJxgMAVJKV9ePlqi0RZNXa0/BAxAfpU\nCcNQxaOPAJXLTE6pHr1MSqyqKN8qeY3SEqbIBudG7BowbKegCmeEUUbM1hdpkPDf\nMTzcZm9wvDiSPM09Z6kmDqAoTkOIGk/ZN4BOanf5D+6AY4QwgpsIignxAoGBAKGf\nAXe2i32ZODViTI4dJwxbgOXr/V5O/ENBBI6M11kHXvUeKClg2WXNE9rdSfFW2NDB\nXOZmrzXf+G2puOocDqAUaPF82W9wvP8Dp7LVoctaL7+JHFjj4GQ16b7FBzhA2HVg\nrBrTVrSHu+AwKascGm98hvrqjuGOsEImbAyaaqIhAoGBAMIyR7anmQKWnnrajZ1q\n//LhsyLV5wG4+vBCMkNFZh0A3cFCMfAyKf+FOge42mDTaef2PTSTnl+l9PSmv+rY\ne6zpYsgp7JGNWMBwqUxwcOlhQOCyozyID3NvAZ3hODOlY+jKaG+qVREP7Y3oB98g\nu2/AqpOxUE1k3mVOKeA5W1yP\n-----END PRIVATE KEY-----\n",
+  "client_email": "thermocity-gee@adept-now-426813-d5.iam.gserviceaccount.com",
+  "client_id": "104777257705361601314",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/thermocity-gee%40adept-now-426813-d5.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

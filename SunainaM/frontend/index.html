@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thermocity | AI Urban Heat Island Analytics</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- BoxIcons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Auth Overlay -->
+    <div id="authOverlay" class="auth-overlay">
+        <div class="auth-container glass-panel">
+            <div class="logo-container" style="justify-content: center; margin-bottom: 20px;">
+                <i class='bx bxs-thermometer logo-icon'></i>
+                <h1 class="logo-text">Thermocity</h1>
+            </div>
+            <h2 id="authTitle" style="text-align: center; margin-bottom: 20px;">Welcome Back</h2>
+            <div id="authError" class="auth-error hidden"></div>
+            
+            <div id="loginForm" class="auth-form">
+                <input type="text" id="loginUser" placeholder="Username" class="glass-input">
+                <input type="password" id="loginPass" placeholder="Password" class="glass-input">
+                <button id="btnLogin" class="primary-btn">Login</button>
+                <p style="text-align: center; margin-top: 15px; color: var(--text-muted);">Don't have an account? <a href="#" id="linkToSignup" style="color: var(--secondary);">Sign Up</a></p>
+            </div>
+
+            <div id="signupForm" class="auth-form hidden">
+                <input type="text" id="regUser" placeholder="Username" class="glass-input">
+                <input type="email" id="regEmail" placeholder="Email" class="glass-input">
+                <input type="text" id="regPhone" placeholder="Phone" class="glass-input">
+                <input type="password" id="regPass" placeholder="Password (min 8 chars, 1 uppercase)" class="glass-input">
+                <button id="btnSignup" class="primary-btn">Sign Up</button>
+                <p style="text-align: center; margin-top: 15px; color: var(--text-muted);">Already have an account? <a href="#" id="linkToLogin" style="color: var(--secondary);">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container hidden" id="mainAppContainer">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="logo-container">
+                <i class='bx bxs-thermometer logo-icon'></i>
+                <h1 class="logo-text">Thermocity</h1>
+            </div>
+            <p class="sidebar-subtitle">Bengaluru Heat Analytics</p>
+            
+            <div class="control-group">
+                <label for="areaSelect"><i class='bx bx-map-pin'></i> Select Region</label>
+                <select id="areaSelect" class="glass-input">
+                    <option value="">Loading areas...</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="yearSlider"><i class='bx bx-calendar'></i> Forecast Year: <span id="yearVal">2030</span></label>
+                <input type="range" id="yearSlider" min="2025" max="2050" value="2030" class="glass-slider">
+            </div>
+
+            <button id="runAnalysisBtn" class="primary-btn pulse-anim">
+                <i class='bx bx-analyse'></i> Run ML Prediction
+            </button>
+            
+            <div class="sidebar-footer">
+                <p>Powered by Landsat 8 & Machine Learning</p>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Content -->
+        <main class="main-content">
+            <header class="top-nav glass-panel">
+                <div class="nav-title">
+                    <h2 id="dashboardTitle">Dashboard Overview</h2>
+                    <p class="status-badge" id="areaStatus"><i class='bx bx-check-circle'></i> System Ready</p>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar"><i class='bx bxs-user'></i></div>
+                    <span id="displayUsername" style="margin-left: 10px; font-weight: 500;">User</span>
+                    <button id="btnLogout" class="glass-input" style="margin-left: 15px; padding: 6px 12px; cursor: pointer;">Logout</button>
+                </div>
+            </header>
+
+            <!-- Loading Overlay -->
+            <div id="loadingOverlay" class="loading-overlay hidden glass-panel">
+                <div class="loader"></div>
+                <h3>Running Simulation...</h3>
+                <p>Fetching real-time data & satellite indices</p>
+            </div>
+
+            <div id="resultsContainer" class="results-container hidden">
+                <!-- Metrics Row -->
+                <div class="metrics-grid">
+                    <div class="metric-card glass-panel">
+                        <div class="metric-icon"><i class='bx bxs-sun'></i></div>
+                        <div class="metric-info">
+                            <h3>Current Temp</h3>
+                            <div class="metric-value" id="valCurrTemp">--°C</div>
+                            <p class="metric-desc" id="descCurrTemp">Real-time baseline</p>
+                        </div>
+                    </div>
+                    <div class="metric-card glass-panel highlight-card">
+                        <div class="metric-icon"><i class='bx bx-line-chart'></i></div>
+                        <div class="metric-info">
+                            <h3>Predicted Temp (<span id="lblFcastYear"></span>)</h3>
+                            <div class="metric-value" id="valFcastTemp">--°C</div>
+                            <p class="metric-desc" id="descFcastTemp">ML Prediction</p>
+                        </div>
+                    </div>
+                    <div class="metric-card glass-panel">
+                        <div class="metric-icon"><i class='bx bxs-city'></i></div>
+                        <div class="metric-info">
+                            <h3>Concrete Index (NDBI)</h3>
+                            <div class="metric-value" id="valNdbi">--</div>
+                            <p class="metric-desc" id="descNdbi">Saturation level</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map and Chart Row -->
+                <div class="visuals-grid">
+                    <div class="map-wrapper glass-panel">
+                        <div class="panel-header">
+                            <h3>High-Resolution Thermal Map</h3>
+                            <div class="map-legend">
+                                <span><span class="legend-dot red"></span> Heat</span>
+                                <span><span class="legend-dot green"></span> Vegetation</span>
+                                <span><span class="legend-dot gray"></span> Concrete</span>
+                            </div>
+                        </div>
+                        <div id="map" class="map-container"></div>
+                    </div>
+                    
+                    <div class="chart-wrapper glass-panel">
+                        <div class="panel-header">
+                            <h3>Historical & Predicted Trends</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mitigation Section -->
+                <div class="mitigation-section glass-panel">
+                    <h3><i class='bx bx-leaf'></i> Actionable Mitigation Strategies</h3>
+                    <ul id="suggestionsList" class="suggestions-list">
+                        <!-- Suggestions will be populated here -->
+                    </ul>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Chatbot Widget -->
+        <div class="chatbot-widget">
+            <button id="chatToggle" class="chat-toggle-btn glass-panel">
+                <i class='bx bx-message-square-dots'></i>
+            </button>
+            <div id="chatWindow" class="chat-window glass-panel hidden">
+                <div class="chat-header">
+                    <h4>AI Mitigation Assistant</h4>
+                    <button id="chatClose"><i class='bx bx-x'></i></button>
+                </div>
+                <div class="chat-body" id="chatBody">
+                    <div class="message bot-message">
+                        Hello! Ask me about mitigation strategies. For example: "What will be the temperature if we plant 20 trees?"
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Type your question..." class="glass-input">
+                    <button id="chatSend"><i class='bx bx-send'></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
